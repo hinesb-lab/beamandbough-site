@@ -124,7 +124,9 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-top b { font-weight: 700; }
 .eg-top span { font-weight: 600; color: var(--soft); }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
-.bar { position: relative; height: 24px; margin-top: 14px; }
+.bar-marks { position: relative; height: 20px; margin-top: 14px; font-size: 13px; font-weight: 700; line-height: 20px; color: var(--clay-dark); }
+.bar-marks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.bar { position: relative; height: 24px; margin-top: 2px; }
 .bar i { position: absolute; display: block; }
 .bar .track { left: 0; right: 0; top: 11px; height: 2px; background: #d5dee8; }
 .bar .whisker { top: 11px; height: 2px; background: var(--faint); }
