@@ -1,11 +1,12 @@
-/* beamandbough.com. The colors are the app's Ocean Blue light theme and the icon's cream (src/theme.ts, app.json). */
+/* beamandbough.com. The colors are the app's Ocean Blue theme and the icon's cream (src/theme.ts, app.json). Dark mode
+   (owner's call, Dec 11, 2026) follows the visitor's phone or computer with Ocean Blue's dark values. */
 @font-face { font-family: 'Newsreader'; font-weight: 600; font-display: swap; src: url(fonts/newsreader-600.woff2) format('woff2'); }
 @font-face { font-family: 'Public Sans'; font-weight: 400; font-display: swap; src: url(fonts/public-sans-400.woff2) format('woff2'); }
 @font-face { font-family: 'Public Sans'; font-weight: 600; font-display: swap; src: url(fonts/public-sans-600.woff2) format('woff2'); }
 @font-face { font-family: 'Public Sans'; font-weight: 700; font-display: swap; src: url(fonts/public-sans-700.woff2) format('woff2'); }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #f3f6fa;
   --card: #ffffff;
   --card2: #eaf0f7;
@@ -16,14 +17,45 @@
   --clay: #1d64c8;
   --clay-dark: #174f9e;
   --clay-tint: #e3edfb;
+  /* Filled buttons, with white words (the app's clayFill). */
+  --clay-fill: #1d64c8;
+  --clay-fill-hover: #174f9e;
   --cream: #fff6f0;
   --cream-line: #f0e2d8;
   --night: #14202c;
   --night-ink: #eaf0f6;
   --night-soft: #b9c6d3;
+  --night-line: transparent;
   --gold: #f5c542;
+  /* The price bar's line and the phone sheet's handle. */
+  --track: #d5dee8;
+  --shadow: rgba(20, 32, 44, 0.18);
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Ocean Blue's dark values (src/theme.ts). The cream turns a warm dark, and the price bar's line is brighter than in
+   light mode, as the app's bar is in dark mode (v0.60). __tests__/site.test.ts checks the contrast of each. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1117;
+    --card: #151c25;
+    --card2: #1d2631;
+    --line: #29343f;
+    --ink: #eaf0f6;
+    --soft: #b9c6d3;
+    --faint: #8796a6;
+    --clay: #7cb0ff;
+    --clay-dark: #a9cbff;
+    --clay-tint: #172a45;
+    --clay-fill: #2563c9;
+    --clay-fill-hover: #1f55ad;
+    --cream: #1b1713;
+    --cream-line: #332b25;
+    --night-line: #29343f;
+    --track: #4b5a6a;
+    --shadow: rgba(0, 0, 0, 0.5);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -68,19 +100,20 @@ h1, h2, h3 { text-wrap: balance; }
 .hero .lead { font-size: clamp(18px, 2.4vw, 20px); line-height: 1.5; color: var(--soft); margin-top: 22px; max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; font-weight: 700; text-decoration: none; }
-.btn { border-radius: 14px; background: var(--clay); color: #ffffff; }
-.btn:hover { background: var(--clay-dark); color: #ffffff; }
+.btn { border-radius: 14px; background: var(--clay-fill); color: #ffffff; }
+.btn:hover { background: var(--clay-fill-hover); color: #ffffff; }
 /* Google Play (coming soon): looks like the Play button but isn't a link yet, so it doesn't react. */
 .btn-soon { cursor: default; }
-.btn-soon:hover { background: var(--clay); }
+.btn-soon:hover { background: var(--clay-fill); }
 /* The second button, beside Google Play. */
 .btn-line { background: transparent; color: var(--clay); box-shadow: inset 0 0 0 1.5px var(--clay); }
 .btn-line:hover { background: var(--clay-tint); color: var(--clay-dark); }
-.hero .note { font-size: 15px; color: var(--faint); margin-top: 18px; }
+/* Soft, not faint: faint on the cream was just under 4.5 to 1. */
+.hero .note { font-size: 15px; color: var(--soft); margin-top: 18px; }
 .hero-phone { flex: 0 1 340px; min-width: 0; display: flex; justify-content: center; margin: 0 auto; }
 
 /* Home: the phone picture (a drawing of the Today screen) */
-.phone { width: 300px; max-width: 100%; border-radius: 40px; background: var(--night); padding: 12px; box-shadow: 0 24px 48px rgba(20, 32, 44, 0.18); }
+.phone { width: 300px; max-width: 100%; border-radius: 40px; background: var(--night); padding: 12px; box-shadow: 0 24px 48px var(--shadow); }
 .phone-screen { border-radius: 30px; overflow: hidden; background: var(--bg); }
 .phone-sky { position: relative; height: 396px; background: #314e8c; }
 /* The floating top bar, like the app's Today: a white bar with ☰, the home's pill and Mail. */
@@ -97,11 +130,11 @@ h1, h2, h3 { text-wrap: balance; }
 .phone-chips span { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--chip, #283d6d); }
 .phone-sky > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .phone-sheet { background: var(--card); border-radius: 22px 22px 0 0; margin-top: -14px; position: relative; padding: 10px 16px 18px; }
-.phone-handle { width: 36px; height: 4px; border-radius: 2px; background: #d5dee8; margin: 0 auto 12px; }
+.phone-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--track); margin: 0 auto 12px; }
 .phone-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--faint); }
 .phone-task { font-weight: 700; font-size: 15.5px; margin-top: 4px; }
 .phone-when { font-size: 13px; color: var(--soft); margin-top: 2px; }
-.phone-done { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 12px; background: var(--clay); color: #ffffff; font-weight: 700; font-size: 14px; margin-top: 12px; }
+.phone-done { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 12px; background: var(--clay-fill); color: #ffffff; font-weight: 700; font-size: 14px; margin-top: 12px; }
 
 /* Home: sections */
 .section { padding-top: 72px; padding-bottom: 24px; }
@@ -111,7 +144,7 @@ h1, h2, h3 { text-wrap: balance; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
 .card h3 { font-size: 19px; margin: 12px 0 6px; }
 .card p { color: var(--soft); font-size: 16px; }
-.card svg { display: block; }
+.card svg { display: block; color: var(--clay); }
 .card p + p { margin-top: 10px; }
 .card .card-fine { font-size: 14.5px; }
 
@@ -126,7 +159,7 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
 .bar { position: relative; height: 24px; margin-top: 14px; }
 .bar i { position: absolute; display: block; }
-.bar .track { left: 0; right: 0; top: 11px; height: 2px; background: #d5dee8; }
+.bar .track { left: 0; right: 0; top: 11px; height: 2px; background: var(--track); }
 .bar .whisker { top: 11px; height: 2px; background: var(--faint); }
 .bar .mid-half { top: 3px; height: 16px; border-radius: 4px; background: var(--clay-tint); border: 1.5px solid var(--clay); }
 .bar .mid { top: 1px; width: 3px; height: 20px; margin-left: -1px; background: var(--clay-dark); }
@@ -148,7 +181,7 @@ h1, h2, h3 { text-wrap: balance; }
 .plan ul { margin-top: 16px; padding-left: 20px; }
 .plan li + li { margin-top: 2px; }
 
-.band { background: var(--night); color: var(--night-ink); margin-top: 72px; }
+.band { background: var(--night); color: var(--night-ink); margin-top: 72px; border-block: 1px solid var(--night-line); }
 .band .wrap { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 56px; padding-bottom: 56px; }
 .band .wrap > * { flex: 1 1 360px; min-width: 0; }
 .band h2 { font-size: clamp(28px, 4.6vw, 36px); }
@@ -201,7 +234,7 @@ h1, h2, h3 { text-wrap: balance; }
 .small { font-size: 15px; color: var(--soft); }
 .states { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
 .states a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 11px; border-radius: 999px; background: var(--clay-tint); color: var(--clay-dark); }
-.states a:hover { background: var(--clay); color: #ffffff; }
+.states a:hover { background: var(--clay-fill); color: #ffffff; }
 .state { margin-top: 32px; }
 .state h3 { font-size: 19px; margin-bottom: 10px; }
 .state h3 span { color: var(--faint); font-weight: 400; font-size: 15px; }
