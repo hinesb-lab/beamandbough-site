@@ -37,7 +37,7 @@
 /* Ocean Blue's dark values (src/theme.ts). The cream turns a warm dark, and the price bar's line is brighter than in
    light mode, as the app's bar is in dark mode (v0.60). __tests__/site.test.ts checks the contrast of each. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0c1117;
     --card: #151c25;
     --card2: #1d2631;
@@ -57,6 +57,28 @@
     --shadow: rgba(0, 0, 0, 0.5);
   }
 }
+/* The sun and moon switch (site/site.js) sets data-theme when the visitor picks the other mode. The same values. */
+:root[data-theme="dark"] {
+  --bg: #0c1117;
+  --card: #151c25;
+  --card2: #1d2631;
+  --line: #29343f;
+  --ink: #eaf0f6;
+  --soft: #b9c6d3;
+  --faint: #8796a6;
+  --clay: #7cb0ff;
+  --clay-dark: #a9cbff;
+  --clay-tint: #172a45;
+  --clay-fill: #2563c9;
+  --clay-fill-hover: #1f55ad;
+  --cream: #1b1713;
+  --cream-line: #332b25;
+  --night-line: #29343f;
+  --track: #4b5a6a;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -84,6 +106,25 @@ h1, h2, h3 { text-wrap: balance; }
 .brand:hover { color: var(--ink); }
 .brand span { font-family: var(--serif); font-weight: 600; font-size: 23px; letter-spacing: -0.01em; }
 .brand svg { display: block; border-radius: 10px; }
+/* The sun and moon switch beside the name, and ☰ on phones: only when the script runs (it adds .js). */
+.theme, .menu-btn { display: none; }
+.js .brand { margin-right: 0; }
+.js .theme { display: flex; margin-left: -14px; margin-right: auto; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--cream-line); }
+.theme button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--soft); cursor: pointer; }
+.theme button:hover { color: var(--ink); }
+.theme button[aria-pressed="true"] { background: var(--clay-tint); color: var(--clay-dark); }
+.theme button:focus-visible, .menu-btn:focus-visible, .drawer-close:focus-visible, .drawer-panel:focus-visible { outline: 3px solid var(--clay); outline-offset: 1px; }
+.drawer-panel:focus:not(:focus-visible) { outline: none; }
+.menu-btn { align-items: center; justify-content: center; width: 44px; height: 44px; margin: -4px -6px -4px -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; }
+@media (max-width: 720px) {
+  .js .menu-btn { display: flex; }
+  .js .nav { display: none; }
+  .js .top .wrap { gap: 12px; }
+  .js .theme { margin-left: -4px; }
+  /* Sideways swipes open the menu, so the page only scrolls up and down (and still zooms). */
+  .js body { touch-action: pan-y pinch-zoom; }
+}
+@media (max-width: 380px) { .brand span { font-size: 20px; } .brand svg { width: 34px; height: 34px; } }
 .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15.5px; font-weight: 600; }
 .nav a { color: var(--soft); text-decoration: none; padding: 6px 0; }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
@@ -252,3 +293,29 @@ h1, h2, h3 { text-wrap: balance; }
 /* Page not found */
 .lost { padding-top: 88px; padding-bottom: 120px; text-align: center; }
 .lost p { margin-top: 14px; color: var(--soft); }
+
+/* The phone menu (site/site.js), drawn like the app's ☰ menu: it slides in from the left and follows the finger.
+   --p is how far open it is, 0 to 1; --ms is how long the slide takes. */
+.drawer { position: fixed; inset: 0; z-index: 20; --p: 0; --ms: 200ms; }
+.drawer[hidden] { display: none; }
+.drawer-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); opacity: var(--p); transition: opacity var(--ms) ease-out; }
+.drawer-panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(330px, 84vw); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 18px 12px 16px; background: var(--card); border-right: 1px solid var(--night-line); border-radius: 0 22px 22px 0; box-shadow: 6px 0 20px rgba(0, 0, 0, 0.25); transform: translateX(calc((var(--p) - 1) * (100% + 24px))); transition: transform var(--ms) ease-out; }
+.drawer.dragging .drawer-dim, .drawer.dragging .drawer-panel { transition: none; }
+@media (prefers-reduced-motion: reduce) { .drawer-dim, .drawer-panel { transition: none; } }
+.drawer-top { display: flex; align-items: flex-start; gap: 8px; padding: 0 8px 18px; }
+.drawer-top > div { flex: 1; min-width: 0; }
+.drawer-brand { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 29px; color: var(--ink); }
+.drawer-tag { font-size: 13px; line-height: 18px; color: var(--faint); margin-top: 3px; }
+.drawer-close { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-right: -4px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--faint); cursor: pointer; }
+.drawer nav { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 8px; }
+.drawer nav a { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 10px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.drawer nav a:hover, .drawer nav a:active { background: var(--card2); color: var(--ink); }
+.drawer nav a[aria-current] { background: var(--clay-tint); }
+.drawer nav a:focus-visible { outline: 3px solid var(--clay); outline-offset: -3px; }
+.drawer nav a > svg:first-child { flex: none; color: var(--clay); }
+.drawer nav a > svg:last-child { flex: none; margin-left: auto; color: var(--faint); }
+.drawer nav span { flex: 1; min-width: 0; }
+.drawer nav b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.drawer nav small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--soft); margin-top: 1px; }
+.drawer-foot { margin-top: auto; padding: 18px 10px 0; font-size: 14px; color: var(--soft); }
+.menu-open, .menu-open body { overflow: hidden; }
