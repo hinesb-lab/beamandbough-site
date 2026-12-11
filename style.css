@@ -124,15 +124,17 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-top b { font-weight: 700; }
 .eg-top span { font-weight: 600; color: var(--soft); }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
-.bar-marks { position: relative; height: 20px; margin-top: 14px; font-size: 13px; font-weight: 700; line-height: 20px; color: var(--clay-dark); }
-.bar-marks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-.bar { position: relative; height: 24px; margin-top: 2px; }
+.bar { position: relative; height: 24px; margin-top: 14px; }
 .bar i { position: absolute; display: block; }
 .bar .track { left: 0; right: 0; top: 11px; height: 2px; background: #d5dee8; }
 .bar .whisker { top: 11px; height: 2px; background: var(--faint); }
 .bar .mid-half { top: 3px; height: 16px; border-radius: 4px; background: var(--clay-tint); border: 1.5px solid var(--clay); }
 .bar .mid { top: 1px; width: 3px; height: 20px; margin-left: -1px; background: var(--clay-dark); }
-.bar-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); }
+.bar-ends { position: relative; height: 20px; font-size: 13px; line-height: 20px; color: var(--soft); }
+.bar-ends span { position: absolute; top: 0; white-space: nowrap; }
+.bar-ends span:first-child { left: 0; }
+.bar-ends span:last-child { right: 0; }
+.bar-ends .mark { transform: translateX(-50%); font-weight: 700; color: var(--clay-dark); }
 .eg-half { font-size: 14px; color: var(--soft); margin-top: 8px; }
 .eg-src { font-size: 13.5px; color: var(--soft); margin-top: 10px; }
 
