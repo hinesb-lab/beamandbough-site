@@ -109,21 +109,23 @@ h1, h2, h3 { text-wrap: balance; }
 /* The sun and moon switch beside the name, and ☰ on phones: only when the script runs (it adds .js). */
 .theme, .menu-btn { display: none; }
 .js .brand { margin-right: 0; }
-.js .theme { display: flex; margin-left: -14px; margin-right: auto; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--cream-line); }
+.js .theme { display: flex; margin-left: 2px; margin-right: auto; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--cream-line); }
 .theme button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--soft); cursor: pointer; }
 .theme button:hover { color: var(--ink); }
 .theme button[aria-pressed="true"] { background: var(--clay-tint); color: var(--clay-dark); }
 .theme button:focus-visible, .menu-btn:focus-visible, .drawer-close:focus-visible, .drawer-panel:focus-visible { outline: 3px solid var(--clay); outline-offset: 1px; }
 .drawer-panel:focus:not(:focus-visible) { outline: none; }
 .menu-btn { align-items: center; justify-content: center; width: 44px; height: 44px; margin: -4px -6px -4px -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; }
+/* ☰ on every screen, in the top bar's top left corner as in the app (owner's ask, Dec 11, 2026): the bar spans the
+   window, and the name and the sun and moon sit beside ☰. The links stay on the right where there's room. */
+.js .menu-btn { display: flex; }
+.js .top .wrap { max-width: none; padding-left: 16px; gap: 12px; }
 @media (max-width: 720px) {
-  .js .menu-btn { display: flex; }
   .js .nav { display: none; }
-  .js .top .wrap { gap: 12px; }
   .js .theme { margin-left: -4px; }
-  /* Sideways swipes open the menu, so the page only scrolls up and down (and still zooms). */
-  .js body { touch-action: pan-y pinch-zoom; }
 }
+/* Sideways swipes open the menu, so the page only scrolls up and down (and still zooms). */
+.js body { touch-action: pan-y pinch-zoom; }
 @media (max-width: 380px) { .brand span { font-size: 20px; } .brand svg { width: 34px; height: 34px; } }
 .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15.5px; font-weight: 600; }
 .nav a { color: var(--soft); text-decoration: none; padding: 6px 0; }
@@ -319,3 +321,5 @@ h1, h2, h3 { text-wrap: balance; }
 .drawer nav small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--soft); margin-top: 1px; }
 .drawer-foot { margin-top: auto; padding: 18px 10px 0; font-size: 14px; color: var(--soft); }
 .menu-open, .menu-open body { overflow: hidden; }
+/* Keeps the page from shifting sideways on a computer when the open menu hides the scroll bar. */
+html { scrollbar-gutter: stable; }

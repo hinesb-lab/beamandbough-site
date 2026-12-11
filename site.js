@@ -1,5 +1,5 @@
 // beamandbough.com's only script (owner's asks, Dec 11, 2026): the sun and moon switch for light and dark mode, and
-// the menu that slides in on phones, like the app's ☰ menu. It loads nothing and sends nothing. The only thing it
+// the ☰ menu that slides in from the left, like the app's. It loads nothing and sends nothing. The only thing it
 // keeps is the switch's choice, in this browser's local storage ("bb-theme"), and only when it differs from the
 // device's own setting. Without it the site works as before and follows the device.
 /* eslint-disable no-var */
@@ -89,12 +89,11 @@ if (typeof document !== 'undefined')
         });
       show();
 
-      // ---------- The menu on phones ----------
+      // ---------- The ☰ menu (on every screen since Dec 11, 2026; swipes work on touch screens) ----------
       var btn = document.querySelector('.menu-btn');
       var drawer = document.getElementById('menu');
       if (!btn || !drawer) return;
       var panel = drawer.querySelector('.drawer-panel');
-      var phone = window.matchMedia('(max-width: 720px)');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)');
       var outside = document.querySelectorAll('body > header, body > main, body > footer, body > .skip');
       var isOpen = false;
@@ -160,10 +159,6 @@ if (typeof document !== 'undefined')
       document.addEventListener('keydown', function (e) {
         if (isOpen && e.key === 'Escape') close();
       });
-      if (phone.addEventListener)
-        phone.addEventListener('change', function () {
-          if (!phone.matches && (isOpen || !drawer.hidden)) close(0, false);
-        });
 
       // A swipe right that starts on the left part of the screen opens it and the menu follows the finger; a swipe
       // left closes it. Like the app: the direction the finger was moving when it let go decides.
@@ -175,7 +170,7 @@ if (typeof document !== 'undefined')
         'touchstart',
         function (e) {
           start = null;
-          if (!phone.matches || e.touches.length !== 1) return;
+          if (e.touches.length !== 1) return;
           var t = e.touches[0];
           if (!isOpen && t.clientX > window.innerWidth * 0.4) return;
           start = { x: t.clientX, y: t.clientY, opened: isOpen };
