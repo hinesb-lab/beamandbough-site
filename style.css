@@ -106,7 +106,8 @@ h1, h2, h3 { text-wrap: balance; }
 .card h3 { font-size: 19px; margin: 12px 0 6px; }
 .card p { color: var(--soft); font-size: 16px; }
 .card svg { display: block; }
-.card .card-fine { font-size: 14.5px; margin-top: 10px; }
+.card p + p { margin-top: 10px; }
+.card .card-fine { font-size: 14.5px; }
 
 .cost { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-top: 48px; }
 @media (max-width: 480px) { .cost { padding: 22px 18px; } }
