@@ -221,7 +221,8 @@ h1, h2, h3 { text-wrap: balance; }
 .plan-name b { font-size: 20px; }
 .plan-note { font-size: 15px; color: var(--faint); }
 .plan.pro .plan-note, .plan.pro .plan-name span { color: var(--night-soft); font-size: 15px; }
-.pro-price { margin-top: 10px; font-size: 16px; color: var(--night-soft); }
+.pro-tag { margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); }
+.pro-price { margin-top: 2px; font-size: 16px; color: var(--night-soft); }
 .pro-price b { font-size: 30px; color: var(--night-ink); }
 .pro-price-sub { font-size: 15px; color: var(--night-soft); }
 .passes { margin: 14px 0 12px; font-size: 14px; color: var(--night-soft); }
