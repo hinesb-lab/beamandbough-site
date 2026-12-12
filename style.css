@@ -221,12 +221,11 @@ h1, h2, h3 { text-wrap: balance; }
 .plan-name b { font-size: 20px; }
 .plan-note { font-size: 15px; color: var(--faint); }
 .plan.pro .plan-note, .plan.pro .plan-name span { color: var(--night-soft); font-size: 15px; }
-.tiers { display: grid; gap: 14px; margin: 14px 0 12px; }
-.tier-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
-.tier-top > b { font-size: 16px; }
-.tier-price { font-size: 15px; color: var(--night-soft); }
-.tier-price b { font-size: 18px; color: var(--night-ink); }
-.tier-sub { font-size: 15px; color: var(--night-soft); }
+.pro-price { margin-top: 10px; font-size: 16px; color: var(--night-soft); }
+.pro-price b { font-size: 30px; color: var(--night-ink); }
+.pro-price-sub { font-size: 15px; color: var(--night-soft); }
+.passes { margin: 14px 0 12px; font-size: 14px; color: var(--night-soft); }
+.passes div + div { margin-top: 2px; }
 .plan ul { margin-top: 16px; padding-left: 20px; }
 .plan li + li { margin-top: 2px; }
 
