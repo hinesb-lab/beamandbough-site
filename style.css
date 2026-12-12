@@ -221,6 +221,9 @@ h1, h2, h3 { text-wrap: balance; }
 .plan-name b { font-size: 20px; }
 .plan-note { font-size: 15px; color: var(--faint); }
 .plan.pro .plan-note, .plan.pro .plan-name span { color: var(--night-soft); font-size: 15px; }
+.passes { display: grid; gap: 8px; margin: 12px 0; }
+.pass b, .pass span { display: block; font-size: 15px; }
+.pass span { color: var(--night-soft); }
 .plan ul { margin-top: 16px; padding-left: 20px; }
 .plan li + li { margin-top: 2px; }
 
