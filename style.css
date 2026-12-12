@@ -28,15 +28,22 @@
   --night-line: transparent;
   --night-rule: #34424f;
   --gold: #f5c542;
-  /* The price bar's line and the phone sheet's handle. */
+  /* The phone sheet's handle. */
   --track: #d5dee8;
+  /* The price bar (the clearer bar, Dec 12, 2026): the scale's line, the light band (8 in 10 of the permit values), the
+     dark band (the middle half) and the median's tick on it. */
+  --rule: #a9b8c8;
+  --band-most: #adc6eb;
+  --band-half: #1d64c8;
+  --tick: #ffffff;
   --shadow: rgba(20, 32, 44, 0.18);
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Ocean Blue's dark values (src/theme.ts). The cream turns a warm dark, and the price bar's line is brighter than in
-   light mode, as the app's bar is in dark mode (v0.60). __tests__/site.test.ts checks the contrast of each. */
+/* Ocean Blue's dark values (src/theme.ts). The cream turns a warm dark, and the price bar's light band and line are
+   brighter than in light mode, as the app's bar is in dark mode (v0.60). __tests__/site.test.ts checks the contrast of
+   each. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0c1117;
@@ -55,6 +62,10 @@
     --cream-line: #332b25;
     --night-line: #29343f;
     --track: #4b5a6a;
+    --rule: #556577;
+    --band-most: #3a5b88;
+    --band-half: #a9cbff;
+    --tick: #14202c;
     --shadow: rgba(0, 0, 0, 0.5);
   }
 }
@@ -76,6 +87,10 @@
   --cream-line: #332b25;
   --night-line: #29343f;
   --track: #4b5a6a;
+  --rule: #556577;
+  --band-most: #3a5b88;
+  --band-half: #a9cbff;
+  --tick: #14202c;
   --shadow: rgba(0, 0, 0, 0.5);
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -210,19 +225,37 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-top b { font-weight: 700; }
 .eg-top span { font-weight: 600; color: var(--soft); }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
-.bar { position: relative; height: 24px; margin-top: 14px; }
+/* The clearer bar (owner's pick, Dec 12, 2026): the median's name over a pin, the scale's line with a mark at each
+   end, the light band (8 in 10), the dark band (the middle half) and the tick, then $0, the band's ends and the top of
+   the scale, then a key with each band's color and numbers. */
+.med-row { position: relative; height: 18px; margin-top: 12px; }
+.med { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--clay-dark); }
+.bar { position: relative; height: 32px; }
 .bar i { position: absolute; display: block; }
-.bar .track { left: 0; right: 0; top: 11px; height: 2px; background: var(--track); }
-.bar .whisker { top: 11px; height: 2px; background: var(--faint); }
-.bar .mid-half { top: 3px; height: 16px; border-radius: 4px; background: var(--clay-tint); border: 1.5px solid var(--clay); }
-.bar .mid { top: 1px; width: 3px; height: 20px; margin-left: -1px; background: var(--clay-dark); }
-.bar-ends { position: relative; height: 20px; font-size: 13px; line-height: 20px; color: var(--soft); }
+.bar .pin { top: 0; width: 2px; height: 6px; margin-left: -1px; background: var(--clay-dark); }
+.bar .rule { left: 0; right: 0; top: 18px; height: 1px; background: var(--rule); }
+.bar .rule::before, .bar .rule::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--rule); }
+.bar .rule::before { left: 0; }
+.bar .rule::after { right: 0; }
+.bar .band-most { top: 11px; height: 15px; border-radius: 8px; background: var(--band-most); }
+.bar .band-half { top: 7px; height: 23px; border-radius: 6px; background: var(--band-half); }
+.bar .mid { top: 7px; width: 3px; height: 23px; margin-left: -1.5px; background: var(--tick); }
+.bar-ends { position: relative; height: 20px; margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--soft); }
 .bar-ends span { position: absolute; top: 0; white-space: nowrap; }
 .bar-ends span:first-child { left: 0; }
 .bar-ends span:last-child { right: 0; }
+.bar-ends .end { font-size: 11.5px; }
 .bar-ends .mark { transform: translateX(-50%); font-weight: 700; color: var(--clay-dark); }
-.eg-half { font-size: 14px; color: var(--soft); margin-top: 8px; }
-.eg-src { font-size: 13.5px; color: var(--soft); margin-top: 10px; }
+.eg-key { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
+.eg-key li { display: flex; align-items: center; gap: 10px; }
+.eg-key i { flex: none; display: block; width: 22px; }
+.eg-key .sw-half { height: 14px; border-radius: 4px; background: var(--band-half); }
+.eg-key .sw-most { height: 10px; margin: 2px 0; border-radius: 5px; background: var(--band-most); }
+.nw { white-space: nowrap; }
+.eg-src { font-size: 13.5px; color: var(--soft); margin-top: 12px; }
+/* Links that are easy to see (owner's ask, Dec 12, 2026): the price's source and Where the prices come from. */
+.eg-src a, .strong-link { color: var(--clay-dark); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.eg-src a:hover, .strong-link:hover { text-decoration-thickness: 2.5px; }
 
 .plans { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; }
 .plan { flex: 1 1 320px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
