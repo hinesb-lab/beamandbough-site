@@ -228,7 +228,9 @@ h1, h2, h3 { text-wrap: balance; }
 /* The clearer bar (owner's pick, Dec 12, 2026): the median's name, the scale's line with a mark at each end, the light
    band (8 in 10), the dark band (the middle half) and the median's tick, then $0, the band's ends and the top of the
    scale, then a key with each band's color and numbers. The tick is 4 px wide and exactly the dark band's height: it
-   never goes outside the band (owner's asks, Dec 12, 2026). */
+   never goes outside the band (owner's asks, Dec 12, 2026). The key's samples are drawn like the bar: the first is the
+   middle band's piece, the second the wider band with that piece inside it, lined up under it, since the 8 in 10
+   includes the half (owner's ask, Dec 12, 2026). */
 .med-row { position: relative; height: 18px; margin-top: 12px; }
 .med { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--clay-dark); }
 .bar { position: relative; height: 32px; }
@@ -248,9 +250,10 @@ h1, h2, h3 { text-wrap: balance; }
 .bar-ends .mark { transform: translateX(-50%); font-weight: 700; color: var(--clay-dark); }
 .eg-key { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
 .eg-key li { display: flex; align-items: center; gap: 10px; }
-.eg-key i { flex: none; display: block; width: 22px; }
-.eg-key .sw-half { height: 14px; border-radius: 4px; background: var(--band-half); }
-.eg-key .sw-most { height: 10px; margin: 2px 0; border-radius: 5px; background: var(--band-most); }
+.eg-key i { flex: none; display: block; position: relative; width: 30px; height: 14px; }
+.eg-key i::before, .eg-key i::after { content: ''; position: absolute; display: block; }
+.eg-key .sw-half::after, .eg-key .sw-most::after { left: 8px; width: 14px; top: 0; height: 14px; border-radius: 4px; background: var(--band-half); }
+.eg-key .sw-most::before { left: 0; right: 0; top: 2px; height: 10px; border-radius: 5px; background: var(--band-most); }
 .nw { white-space: nowrap; }
 .eg-src { font-size: 13.5px; color: var(--soft); margin-top: 12px; }
 /* Links that are easy to see (owner's ask, Dec 12, 2026): the price's source and Where the prices come from. */
