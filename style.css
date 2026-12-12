@@ -225,21 +225,21 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-top b { font-weight: 700; }
 .eg-top span { font-weight: 600; color: var(--soft); }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
-/* The clearer bar (owner's pick, Dec 12, 2026): the median's name over a pin, the scale's line with a mark at each
-   end, the light band (8 in 10), the dark band (the middle half) and the tick, then $0, the band's ends and the top of
-   the scale, then a key with each band's color and numbers. */
+/* The clearer bar (owner's pick, Dec 12, 2026): the median's name, the scale's line with a mark at each end, the light
+   band (8 in 10), the dark band (the middle half) and the median's tick, then $0, the band's ends and the top of the
+   scale, then a key with each band's color and numbers. The tick is a short rounded mark inside the dark band, so it
+   reads as a mark and not a gap, and nothing sticks out above the band (owner's asks, Dec 12, 2026). */
 .med-row { position: relative; height: 18px; margin-top: 12px; }
 .med { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--clay-dark); }
 .bar { position: relative; height: 32px; }
 .bar i { position: absolute; display: block; }
-.bar .pin { top: 0; width: 2px; height: 6px; margin-left: -1px; background: var(--clay-dark); }
 .bar .rule { left: 0; right: 0; top: 18px; height: 1px; background: var(--rule); }
 .bar .rule::before, .bar .rule::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--rule); }
 .bar .rule::before { left: 0; }
 .bar .rule::after { right: 0; }
 .bar .band-most { top: 11px; height: 15px; border-radius: 8px; background: var(--band-most); }
 .bar .band-half { top: 7px; height: 23px; border-radius: 6px; background: var(--band-half); }
-.bar .mid { top: 7px; width: 3px; height: 23px; margin-left: -1.5px; background: var(--tick); }
+.bar .mid { top: 10px; width: 4px; height: 17px; margin-left: -2px; border-radius: 2px; background: var(--tick); }
 .bar-ends { position: relative; height: 20px; margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--soft); }
 .bar-ends span { position: absolute; top: 0; white-space: nowrap; }
 .bar-ends span:first-child { left: 0; }
