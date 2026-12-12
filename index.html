@@ -18,8 +18,8 @@
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./icon-512.png">
 <link rel="preload" href="./fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style.css?v=cd541d8dfa">
-<script src="./site.js?v=fd64caf384"></script>
+<link rel="stylesheet" href="./style.css?v=8f66699a23">
+<script src="./site.js?v=10d2adc709"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the page</a>
@@ -122,13 +122,44 @@
 </div>
 <div class="plan pro">
 <div class="plan-name"><b>Pro</b></div>
-<div class="pro-tag">Recommended</div>
+<div class="offer" data-plan="yearly" tabindex="-1">
+<div class="pro-tag">Recommended for homeowners and landlords</div>
 <div class="pro-price"><b>$39.99</b> per year</div>
-<div class="pro-price-sub">For looking after your home all year or for more than one home. $3.33 a month. Renews each year.</div>
+<div class="pro-price-sub">For looking after your home and up to 4 additional homes for only $3.33 a month.*</div>
+<div class="renews">*Renewed annually.</div>
 <div class="passes">
 <div>Or a pass that doesn’t renew:</div>
-<div>$12.99 for 30&nbsp;days. For a claim, a sale or checking a repair quote.</div>
-<div>$19.99 for 3&nbsp;months. For a house hunt.</div>
+<button type="button" class="plan-line" data-show="days30" disabled><span class="line-tag">Recommended for home sellers</span>
+<span class="line-text"><b>$12.99</b> for 30&nbsp;days. Make a maintenance report that shows buyers how you’ve cared for your home.</span></button>
+<button type="button" class="plan-line" data-show="months3" disabled><span class="line-tag">Recommended for home buyers</span>
+<span class="line-text"><b>$19.99</b> for 3&nbsp;months. Save and compare houses side by side while you look.</span></button>
+</div>
+</div>
+<div class="offer" data-plan="days30" tabindex="-1" hidden>
+<div class="pro-tag">Recommended for home sellers</div>
+<div class="pro-price"><b>$12.99</b> for 30&nbsp;days, one time</div>
+<div class="pro-price-sub">Make a maintenance report that shows buyers how you’ve cared for your home.</div>
+<div class="passes">
+<div>Or another length:</div>
+<button type="button" class="plan-line" data-show="yearly" disabled><span class="line-tag">Recommended for homeowners and landlords</span>
+<span class="line-text"><b>$39.99</b> for a year. For looking after your home and up to 4 additional homes for only $3.33 a month.*</span></button>
+<button type="button" class="plan-line" data-show="months3" disabled><span class="line-tag">Recommended for home buyers</span>
+<span class="line-text"><b>$19.99</b> for 3&nbsp;months. Save and compare houses side by side while you look.</span></button>
+</div>
+<div class="renews">*Renewed annually.</div>
+</div>
+<div class="offer" data-plan="months3" tabindex="-1" hidden>
+<div class="pro-tag">Recommended for home buyers</div>
+<div class="pro-price"><b>$19.99</b> for 3&nbsp;months, one time</div>
+<div class="pro-price-sub">Save and compare houses side by side while you look.</div>
+<div class="passes">
+<div>Or another length:</div>
+<button type="button" class="plan-line" data-show="yearly" disabled><span class="line-tag">Recommended for homeowners and landlords</span>
+<span class="line-text"><b>$39.99</b> for a year. For looking after your home and up to 4 additional homes for only $3.33 a month.*</span></button>
+<button type="button" class="plan-line" data-show="days30" disabled><span class="line-tag">Recommended for home sellers</span>
+<span class="line-text"><b>$12.99</b> for 30&nbsp;days. Make a maintenance report that shows buyers how you’ve cared for your home.</span></button>
+</div>
+<div class="renews">*Renewed annually.</div>
 </div>
 <div class="plan-note">Planned prices. Nothing is charged while we’re testing.</div>
 <div class="pro-includes">Every option includes all of Pro</div>

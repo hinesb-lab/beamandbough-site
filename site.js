@@ -1,5 +1,6 @@
 // beamandbough.com's only script (owner's asks, Dec 11, 2026): the sun and moon switch for light and dark mode, and
-// the ☰ menu that slides in from the left, like the app's. It loads nothing and sends nothing. The only thing it
+// the ☰ menu that slides in from the left, like the app's, and (Dec 12, 2026) the Pro box's tappable prices. It loads
+// nothing and sends nothing. The only thing it
 // keeps is the switch's choice, in this browser's local storage ("bb-theme"), and only when it differs from the
 // device's own setting. Without it the site works as before and follows the device.
 /* eslint-disable no-var */
@@ -88,6 +89,26 @@ if (typeof document !== 'undefined')
           show();
         });
       show();
+
+      // ---------- The Pro box's prices (owner's call, Dec 12, 2026) ----------
+      // Each line under the big price is a button that makes its length the big price. It only shows one of the
+      // blocks already on the page and hides the others; nothing is kept.
+      var offers = document.querySelectorAll('.offer');
+      var lines = document.querySelectorAll('.plan-line');
+      function showOffer(e) {
+        var want = e.currentTarget.getAttribute('data-show');
+        var next = null;
+        for (var k = 0; k < offers.length; k++) {
+          var on = offers[k].getAttribute('data-plan') === want;
+          offers[k].hidden = !on;
+          if (on) next = offers[k];
+        }
+        if (next) next.focus({ preventScroll: true });
+      }
+      for (var j = 0; j < lines.length; j++) {
+        lines[j].removeAttribute('disabled');
+        lines[j].addEventListener('click', showOffer);
+      }
 
       // ---------- The ☰ menu (on every screen since Dec 11, 2026; swipes work on touch screens) ----------
       var btn = document.querySelector('.menu-btn');

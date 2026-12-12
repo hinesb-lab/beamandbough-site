@@ -26,6 +26,7 @@
   --night-ink: #eaf0f6;
   --night-soft: #b9c6d3;
   --night-line: transparent;
+  --night-rule: #34424f;
   --gold: #f5c542;
   /* The price bar's line and the phone sheet's handle. */
   --track: #d5dee8;
@@ -226,7 +227,21 @@ h1, h2, h3 { text-wrap: balance; }
 .pro-price b { font-size: 30px; color: var(--night-ink); }
 .pro-price-sub { font-size: 15px; color: var(--night-soft); }
 .passes { margin: 14px 0 12px; font-size: 14px; color: var(--night-soft); }
-.passes div + div { margin-top: 2px; }
+.passes > div { margin-bottom: 4px; }
+.renews { margin-top: 4px; font-size: 12.5px; color: var(--night-soft); }
+.passes + .renews { margin: -4px 0 14px; }
+.offer:focus { outline: none; }
+.offer:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 8px; }
+.plan-line { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: center; width: 100%; margin: 0;
+  padding: 10px 0; border: 0; border-top: 1px solid var(--night-rule); background: none; color: var(--night-soft);
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer; opacity: 1; }
+.plan-line[disabled] { cursor: default; color: var(--night-soft); }
+.line-tag, .line-text { grid-column: 1; }
+.line-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--gold); }
+.line-text b { color: var(--night-ink); }
+.plan-line:not([disabled])::after { content: '\203A'; grid-column: 2; grid-row: 1 / span 2; font-size: 24px; line-height: 1; color: var(--night-soft); }
+.plan-line:not([disabled]):hover .line-text { color: var(--night-ink); }
+.plan-line:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .plan ul { margin-top: 16px; padding-left: 20px; }
 .pro-includes { margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--night-soft); }
 .plan .pro-includes + ul { margin-top: 6px; }
