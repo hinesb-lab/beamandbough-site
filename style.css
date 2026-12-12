@@ -31,11 +31,12 @@
   /* The phone sheet's handle. */
   --track: #d5dee8;
   /* The price bar (the clearer bar, Dec 12, 2026): the scale's line, the light band (8 in 10 of the permit values), the
-     dark band (the middle half) and the median's tick on it. */
+     dark band (the middle half) and the median's tick on it. The tick is the same dark neutral line in both modes
+     (owner's ask, Dec 12, 2026: white looked like a gap in the band). */
   --rule: #a9b8c8;
   --band-most: #adc6eb;
   --band-half: #1d64c8;
-  --tick: #ffffff;
+  --tick: #111418;
   --shadow: rgba(20, 32, 44, 0.18);
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -65,7 +66,7 @@
     --rule: #556577;
     --band-most: #3a5b88;
     --band-half: #a9cbff;
-    --tick: #14202c;
+    --tick: #111418;
     --shadow: rgba(0, 0, 0, 0.5);
   }
 }
@@ -90,7 +91,7 @@
   --rule: #556577;
   --band-most: #3a5b88;
   --band-half: #a9cbff;
-  --tick: #14202c;
+  --tick: #111418;
   --shadow: rgba(0, 0, 0, 0.5);
 }
 :root[data-theme="light"] { color-scheme: light; }
