@@ -227,10 +227,9 @@ h1, h2, h3 { text-wrap: balance; }
 .eg-chip { font-size: 14px; color: var(--soft); margin-top: 2px; }
 /* The clearer bar (owner's pick, Dec 12, 2026): the median's name, the scale's line with a mark at each end, the light
    band (8 in 10), the dark band (the middle half) and the median's tick, then $0, the band's ends and the top of the
-   scale, then a key with each band's color and numbers. The tick is 4 px wide and exactly the dark band's height: it
-   never goes outside the band (owner's asks, Dec 12, 2026). The key's samples are drawn like the bar: the first is the
-   middle band's piece, the second the wider band with that piece inside it, lined up under it, since the 8 in 10
-   includes the half (owner's ask, Dec 12, 2026). */
+   scale, then a bracket under each band, exactly as wide as it, with its words and numbers under it. The tick is 4 px
+   wide and exactly the dark band's height: it never goes outside the band (owner's asks, Dec 12, 2026). The brackets
+   replaced a key with small color samples, which read as if 8 in 10 were in the middle (owner's ask, Dec 12, 2026). */
 .med-row { position: relative; height: 18px; margin-top: 12px; }
 .med { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--clay-dark); }
 .bar { position: relative; height: 32px; }
@@ -242,19 +241,20 @@ h1, h2, h3 { text-wrap: balance; }
 .bar .band-most { top: 11px; height: 15px; border-radius: 8px; background: var(--band-most); }
 .bar .band-half { top: 7px; height: 23px; border-radius: 6px; background: var(--band-half); }
 .bar .mid { top: 7px; width: 4px; height: 23px; margin-left: -2px; background: var(--tick); }
-.bar-ends { position: relative; height: 20px; margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--soft); }
-.bar-ends span { position: absolute; top: 0; white-space: nowrap; }
-.bar-ends span:first-child { left: 0; }
-.bar-ends span:last-child { right: 0; }
-.bar-ends .end { font-size: 11.5px; }
-.bar-ends .mark { transform: translateX(-50%); font-weight: 700; color: var(--clay-dark); }
-.eg-key { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
-.eg-key li { display: flex; align-items: center; gap: 10px; }
-.eg-key i { flex: none; display: block; position: relative; width: 30px; height: 14px; }
-.eg-key i::before, .eg-key i::after { content: ''; position: absolute; display: block; }
-.eg-key .sw-half::after, .eg-key .sw-most::after { left: 8px; width: 14px; top: 0; height: 14px; border-radius: 4px; background: var(--band-half); }
-.eg-key .sw-most::before { left: 0; right: 0; top: 2px; height: 10px; border-radius: 5px; background: var(--band-most); }
-.nw { white-space: nowrap; }
+.spans { position: relative; height: 112px; margin-top: 2px; }
+.spans .end { position: absolute; top: 0; font-size: 11.5px; line-height: 16px; color: var(--soft); white-space: nowrap; }
+.spans .end-lo { left: 0; }
+.spans .end-hi { right: 0; }
+.brk { position: absolute; display: block; height: 7px; box-sizing: border-box; border: 2px solid var(--soft); border-top: none; border-radius: 0 0 3px 3px; }
+.brk-half { top: 2px; border-color: var(--clay-dark); }
+.brk-most { top: 56px; }
+.brk-lab { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: 14px; line-height: 19px; color: var(--soft); }
+.brk-lab b { font-weight: 700; color: var(--ink); }
+.lab-half { top: 12px; }
+.lab-half b { color: var(--clay-dark); }
+.lab-most { top: 66px; }
+/* Words only screen readers hear (the price key's full sentences, since the brackets are a drawing). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .eg-src { font-size: 13.5px; color: var(--soft); margin-top: 12px; }
 /* Links that are easy to see (owner's ask, Dec 12, 2026): the price's source and Where the prices come from. */
 .eg-src a, .strong-link { color: var(--clay-dark); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
