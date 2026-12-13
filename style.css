@@ -343,6 +343,10 @@ h1, h2, h3 { text-wrap: balance; }
 .agencies div { display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
 .agencies b { flex: 0 0 240px; }
 .agencies span { flex: 1 1 300px; color: var(--soft); }
+.agencies b a { color: var(--clay-dark); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.agencies b a:hover { text-decoration-thickness: 2.5px; }
+.after-list { margin-top: 12px; }
+.src .narrow > p + p:not(.asis) { margin-top: 10px; }
 .asis { margin-top: 16px; padding: 14px 18px; background: var(--cream); border-radius: 14px; }
 .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-top: 12px; }
 .box p + p { margin-top: 8px; }

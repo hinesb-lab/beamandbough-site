@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../icon-512.png">
 <link rel="preload" href="../fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=eaa559632d">
+<link rel="stylesheet" href="../style.css?v=1146379937">
 <script src="../site.js?v=e668483e86"></script>
 </head>
 <body>
@@ -37,24 +37,25 @@
 <h2 id="risks">Risks and weather</h2>
 <p class="soft">Free public services the app asks about your home’s location.</p>
 <div class="agencies narrow">
-<div><b>US Census Bureau</b><span>Finds the address you type.</span></div>
-<div><b>Esri</b><span>Suggests addresses as you type and hosts some of the federal maps below.</span></div>
-<div><b>USDA soil survey</b><span>The soil under your house: clay that shrinks and swells, drainage, and the soil’s name.</span></div>
-<div><b>FEMA</b><span>The flood map and flood levels, storm and flood risk ratings and past flood insurance claims for your area, and your county’s disaster declarations.</span></div>
-<div><b>National Weather Service</b><span>Forecasts, warnings, and the nearest station’s weather.</span></div>
-<div><b>NOAA</b><span>Rain from radar and gauges, the 8 – 14 day outlook, typical rain and snow for your area, tide levels with sea level rise, and reports of hail, wind, and tornadoes.</span></div>
+<div><b><a href="https://geocoding.geo.census.gov/geocoder/" rel="noopener noreferrer">US Census Bureau</a></b><span>Finds the address you type.</span></div>
+<div><b><a href="https://www.esri.com/" rel="noopener noreferrer">Esri</a></b><span>Suggests addresses as you type and hosts some of the federal maps below.</span></div>
+<div><b><a href="https://websoilsurvey.nrcs.usda.gov/" rel="noopener noreferrer">USDA soil survey</a></b><span>The soil under your house: clay that shrinks and swells, drainage, and the soil’s name.</span></div>
+<div><b><a href="https://www.fema.gov/" rel="noopener noreferrer">FEMA</a></b><span>The flood map and flood levels, storm and flood risk ratings and past flood insurance claims for your area, and your county’s disaster declarations.</span></div>
+<div><b><a href="https://www.weather.gov/" rel="noopener noreferrer">National Weather Service</a></b><span>Forecasts, warnings, and the nearest station’s weather.</span></div>
+<div><b><a href="https://www.noaa.gov/" rel="noopener noreferrer">NOAA</a></b><span>Rain from radar and gauges, the 8 – 14 day outlook, typical rain and snow for your area, tide levels with sea level rise, and reports of hail, wind, and tornadoes.</span></div>
 <div><b>CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)</b><span>Rain gauge reports from <a href="https://www.cocorahs.org/" rel="noopener">CoCoRaHS</a> volunteers (© Colorado Climate Center), through NOAA’s Regional Climate Centers. Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> and provided as is. We show a nearby gauge’s daily total.</span></div>
-<div><b>US Geological Survey</b><span>Earthquake shaking and history, ground elevation, shallow groundwater wells, and old underground mines.</span></div>
-<div><b>US Forest Service</b><span>Wildfire risk, ranked against the whole country.</span></div>
-<div><b>US Drought Monitor</b><span>This week’s drought map.</span></div>
-<div><b>Macrostrat</b><span>The rock under the ground, from its geologic map.</span></div>
-<div><b>EPA</b><span>Radon zones by county, built into the app from EPA’s 2024 file.</span></div>
+<div><b><a href="https://www.usgs.gov/" rel="noopener noreferrer">US Geological Survey</a></b><span>Earthquake shaking and history, ground elevation, shallow groundwater wells, and old underground mines.</span></div>
+<div><b><a href="https://wildfirerisk.org/" rel="noopener noreferrer">US Forest Service</a></b><span>Wildfire risk, ranked against the whole country.</span></div>
+<div><b><a href="https://droughtmonitor.unl.edu/" rel="noopener noreferrer">US Drought Monitor</a></b><span>This week’s drought map.</span></div>
+<div><b><a href="https://macrostrat.org/" rel="noopener noreferrer">Macrostrat</a></b><span>The kind of rock its geologic map shows at your address.</span></div>
+<div><b><a href="https://www.epa.gov/radon/epa-map-radon-zones" rel="noopener noreferrer">EPA</a></b><span>Your county’s radon zone, from EPA’s 2024 list.</span></div>
 </div>
+<p class="soft after-list">We test most of these sources every week so a broken one gets noticed. None of them endorse the app.</p>
 
 <h2 id="prices">Repair prices</h2>
 <div class="narrow">
-<p>Repair price ranges come from the job values on about 300,000 building permits from 2023 – 2026, published by cities and counties. Each value is what a contractor wrote on a real permit when the work was approved. It isn’t a receipt or a quote. Some are 2023 and 2024 permits, raised to today’s prices. There are 96 sources in 31 states. No contractor pays to be in these numbers, and the app never shows a single permit, address, or company.</p>
-<p>More cities and counties will be added over time.</p>
+<p>Repair price ranges come from the job values on about 300,000 building permits from 2023 – 2026, published by cities and counties. Each value comes from what a contractor wrote on a real permit when the work was approved. It isn’t a receipt or a quote. Some are 2023 and 2024 permits, raised to today’s prices.</p>
+<p>There are 96 sources in 31 states, and we plan to add more. No contractor pays to be in these numbers, and the app never shows a single permit, address, or company.</p>
 <p class="asis">These cities and counties share their permit data as is. They don’t guarantee it, check these prices or endorse the app or this site.</p>
 <div class="box">
 <span class="kind">Estimate</span><span class="kind">Seen in other states</span>
@@ -64,11 +65,11 @@
 
 <h3 style="margin-top:28px;font-size:19px">What permit values can’t tell you</h3>
 <ul class="limits">
-<li>It’s the value the contractor wrote on the permit when the work was approved, not a receipt. The final bill can differ.</li>
+<li>The final bill can differ from the value on the permit.</li>
 <li>Only cities that record a price are counted. If yours doesn’t, the app uses the nearest area that does and names it.</li>
 <li>Permits list the work, not the house. Two jobs with the same name can be very different in size.</li>
-<li>Get more than one quote and compare what each one covers before you choose.</li>
 </ul>
+<p class="after-list">Get more than one quote and compare what each one covers before you choose.</p>
 
 <nav class="states" aria-label="States">
 <a href="#al">Alabama</a>
