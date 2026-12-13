@@ -1,5 +1,6 @@
 // beamandbough.com's only script (owner's asks, Dec 11, 2026): the sun and moon switch for light and dark mode, and
-// the ☰ menu that slides in from the left, like the app's, and (Dec 12, 2026) the Pro box's tappable prices. It loads
+// the ☰ menu that slides in from the left, like the app's, (Dec 12, 2026) the Pro box's tappable prices and the top bar
+// that tucks away as you scroll down and comes back as soon as you scroll up a little. It loads
 // nothing and sends nothing. The only thing it
 // keeps is the switch's choice, in this browser's local storage ("bb-theme"), and only when it differs from the
 // device's own setting. Without it the site works as before and follows the device.
@@ -20,7 +21,23 @@ function slideOffMs(remainingPx, speed) {
   return Math.round(Math.max(90, Math.min(220, remainingPx / Math.max(Math.abs(speed), 1.2))));
 }
 
-if (typeof module !== 'undefined') module.exports = { shouldClose, shouldOpen, slideOffMs };
+// The top bar (owner's ask, Dec 12, 2026, "like a freeze pane in Excel"): it stays at the top of the window, tucks away
+// once you scroll down past it and comes back after BAR_TURN pixels of scrolling up, from anywhere on the page. `turn`
+// is where the scroll last changed direction, so slow scrolling (a few pixels at a time) still counts.
+var BAR_TURN = 8;
+function barStep(state, y, barHeight) {
+  if (y <= barHeight) return { shown: true, turn: y };
+  if (state.shown) {
+    if (y < state.turn) return { shown: true, turn: y };
+    if (y - state.turn > BAR_TURN) return { shown: false, turn: y };
+    return state;
+  }
+  if (y > state.turn) return { shown: false, turn: y };
+  if (state.turn - y > BAR_TURN) return { shown: true, turn: y };
+  return state;
+}
+
+if (typeof module !== 'undefined') module.exports = { shouldClose, shouldOpen, slideOffMs, barStep, BAR_TURN };
 
 if (typeof document !== 'undefined')
   (function () {
@@ -108,6 +125,36 @@ if (typeof document !== 'undefined')
       for (var j = 0; j < lines.length; j++) {
         lines[j].removeAttribute('disabled');
         lines[j].addEventListener('click', showOffer);
+      }
+
+      // ---------- The top bar that comes back when you scroll up (owner's ask, Dec 12, 2026) ----------
+      // It stays out while it has the keyboard focus or the menu is open.
+      var bar = document.querySelector('body > header.top');
+      if (bar) {
+        var barState = { shown: true, turn: window.scrollY };
+        var queued = false;
+        function placeBar() {
+          queued = false;
+          var y = Math.max(0, window.scrollY);
+          barState = barStep(barState, y, bar.offsetHeight);
+          var keep = bar.contains(document.activeElement) || root.classList.contains('menu-open');
+          bar.classList.toggle('tucked', !barState.shown && !keep);
+          bar.classList.toggle('floating', y > 0);
+        }
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!queued) {
+              queued = true;
+              window.requestAnimationFrame(placeBar);
+            }
+          },
+          { passive: true }
+        );
+        bar.addEventListener('focusin', function () {
+          bar.classList.remove('tucked');
+        });
+        placeBar();
       }
 
       // ---------- The ☰ menu (on every screen since Dec 11, 2026; swipes work on touch screens) ----------

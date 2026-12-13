@@ -113,11 +113,17 @@ h1, h2, h3 { text-wrap: balance; }
 .serif { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
 .soft { color: var(--soft); }
 .faint { color: var(--faint); }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 8px 12px; border-radius: 8px; z-index: 5; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 8px 12px; border-radius: 8px; z-index: 15; }
 .skip:focus { left: 8px; }
 
 /* Top bar */
 .top { background: var(--cream); border-bottom: 1px solid var(--cream-line); }
+/* With the script, the top bar stays at the top of the window, tucks away as you scroll down and comes back as soon as
+   you scroll up a little (owner's ask, Dec 12, 2026). Without it the bar stays at the top of the page as before. */
+.js .top { position: sticky; top: 0; z-index: 10; transition: transform 200ms ease, box-shadow 200ms ease; }
+.js .top.tucked { transform: translateY(-100%); }
+.js .top.floating:not(.tucked) { box-shadow: 0 2px 12px var(--shadow); }
+@media (prefers-reduced-motion: reduce) { .js .top { transition: none; } }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 16px; padding-bottom: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
 .brand:hover { color: var(--ink); }
