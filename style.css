@@ -211,9 +211,10 @@ h1, h2, h3 { text-wrap: balance; }
 .section .sub { color: var(--soft); margin-top: 14px; max-width: 40em; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 34px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
-.card h3 { font-size: 19px; margin: 12px 0 6px; }
+/* The picture and the title sit in the middle of each card, the text under them stays on the left (owner's ask, Dec 12, 2026). */
+.card h3 { font-size: 19px; margin: 12px 0 6px; text-align: center; }
 .card p { color: var(--soft); font-size: 16px; }
-.card svg { display: block; color: var(--clay); }
+.card svg { display: block; margin: 0 auto; color: var(--clay); }
 .card p + p { margin-top: 10px; }
 .card .card-fine { font-size: 14.5px; }
 
