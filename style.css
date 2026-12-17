@@ -296,6 +296,9 @@ h1, h2, h3 { text-wrap: balance; }
 .pro-includes { margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--night-soft); }
 .plan .pro-includes + ul { margin-top: 6px; }
 .plan li + li { margin-top: 2px; }
+/* Beta beside a bullet that's still being built: outlined, never filled, so it doesn't read as a button. */
+.beta { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); border: 1.2px solid var(--soft); border-radius: 999px; padding: 0 7px; margin-left: 4px; vertical-align: 1px; line-height: 1.5; }
+.plan.pro .beta { color: var(--night-ink); border-color: var(--night-ink); }
 
 .band { background: var(--night); color: var(--night-ink); margin-top: 72px; border-block: 1px solid var(--night-line); }
 .band .wrap { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 56px; padding-bottom: 56px; }
