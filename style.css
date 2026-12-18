@@ -17,6 +17,7 @@
   --clay: #1d64c8;
   --clay-dark: #174f9e;
   --clay-tint: #e3edfb;
+  --amber: #c2410c;
   /* Filled buttons, with white words (the app's clayFill). */
   --clay-fill: #1d64c8;
   --clay-fill-hover: #174f9e;
@@ -57,6 +58,7 @@
     --clay: #7cb0ff;
     --clay-dark: #a9cbff;
     --clay-tint: #172a45;
+    --amber: #fb923c;
     --clay-fill: #2563c9;
     --clay-fill-hover: #1f55ad;
     --cream: #1b1713;
@@ -82,6 +84,7 @@
   --clay: #7cb0ff;
   --clay-dark: #a9cbff;
   --clay-tint: #172a45;
+  --amber: #fb923c;
   --clay-fill: #2563c9;
   --clay-fill-hover: #1f55ad;
   --cream: #1b1713;
@@ -188,28 +191,50 @@ h1, h2, h3 { text-wrap: balance; }
 .phone-home { display: flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 .phone-home-icon { display: flex; color: var(--clay); }
 .phone-home-chev { display: flex; color: var(--soft); }
-.phone-status { position: absolute; left: 20px; top: 62px; right: 20px; color: #ffffff; }
-.phone-date { font-size: 12.5px; font-weight: 600; }
-.phone-big { font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1.1; margin-top: 6px; }
-.phone-line { font-size: 13px; margin-top: 6px; }
-.phone-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.phone-chips span { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--chip, #283d6d); }
+.phone-status { position: absolute; left: 14px; top: 58px; right: 14px; color: #ffffff; }
+.phone-date { font-size: 11.5px; font-weight: 600; }
+.phone-bigrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 4px; }
+.phone-big { flex: 1; font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.1; }
+.phone-why { display: flex; margin-bottom: 4px; }
+.phone-tiles { display: flex; gap: 6px; margin-top: 10px; }
+.phone-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 7px 8px 8px; border-radius: 12px; background: var(--chip, #283d6d); border: 0.5px solid rgba(255, 255, 255, 0.45); }
+.phone-tile b { font-size: 18px; line-height: 1.2; margin-top: 4px; }
+.phone-tile-small { font-size: 10px; line-height: 1.3; }
+.phone-tile-when { font-size: 9px; line-height: 1.3; margin-top: 1px; opacity: 0.85; }
 .phone-sky > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.phone-line .phone-why { display: inline-flex; vertical-align: -3px; margin-left: 5px; }
-/* The sheet and Tonight's card, drawn like the app's (TodaySheet on the page color, the card in cardSurface). */
+
 .phone-sheet { background: var(--bg); border-radius: 22px 22px 0 0; margin-top: -14px; position: relative; padding: 8px 10px 12px; }
 .phone-handle { width: 32px; height: 4px; border-radius: 2px; background: var(--track); margin: 0 auto 10px; }
-.phone-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 12px; }
-.phone-head { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 2px; }
-.phone-moon { display: flex; color: var(--soft); margin-top: 1px; }
-.phone-kicker { flex: 1; min-width: 0; font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--soft); }
-.phone-time { white-space: nowrap; }
-.phone-link { font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--clay); white-space: nowrap; }
-.phone-info { display: flex; color: var(--faint); }
-.phone-step { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 11.5px; line-height: 1.35; font-weight: 500; }
+.phone-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px; }
+.phone-head { display: flex; align-items: center; gap: 6px; }
+.phone-moon { display: flex; color: var(--soft); }
+.phone-kicker { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; color: var(--ink); }
+.phone-time { white-space: nowrap; font-size: 10px; font-weight: 700; color: var(--clay-dark); background: var(--clay-tint); border-radius: 999px; padding: 2px 7px; }
+.phone-link { font-size: 11px; font-weight: 600; color: var(--clay); white-space: nowrap; }
+.phone-info { display: flex; color: var(--soft); }
+.phone-task { font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink); margin: 6px 0 6px; }
+.phone-plan { display: block; width: 100%; height: auto; margin-bottom: 2px; }
+.plan-bg { fill: var(--card2); }
+.plan-house { fill: var(--card); stroke: var(--soft); stroke-width: 1.5; }
+.plan-word { font: 600 13.5px var(--sans); fill: var(--ink); }
+.plan-hose { stroke: var(--clay); stroke-width: 4; stroke-dasharray: 7 5; stroke-linecap: round; }
+.plan-tag { fill: var(--clay-fill); }
+.plan-tag-text { font: 700 13px var(--sans); fill: #ffffff; }
+.plan-side, .plan-n { font: 500 12.5px var(--sans); fill: var(--soft); }
+.plan-gap { fill: var(--amber); }
+.plan-gap-icon { stroke: var(--card); }
+.plan-sun { stroke: var(--amber); }
+.plan-north { stroke: var(--soft); }
+.phone-step { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 11px; line-height: 1.35; font-weight: 500; }
 .phone-rule { border-top: 1px solid var(--line); }
-.phone-box { flex: none; width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--faint); }
-.phone-done { display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 10px; background: var(--clay-fill); color: #ffffff; font-weight: 700; font-size: 13px; margin-top: 8px; }
+.phone-box { flex: none; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--soft); }
+.phone-step-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: var(--clay-tint); color: var(--clay-dark); }
+.phone-done { display: flex; align-items: center; justify-content: center; min-height: 36px; border-radius: 10px; background: var(--clay-fill); color: #ffffff; font-weight: 700; font-size: 13px; margin-top: 8px; }
+.phone-fc { display: flex; justify-content: center; gap: 12px; margin-top: 8px; font-size: 10.5px; font-weight: 500; color: var(--soft); }
+.phone-fc span { display: flex; align-items: center; gap: 3px; }
+.phone-tabs { display: flex; justify-content: space-around; padding: 6px 4px 8px; border-top: 1px solid var(--line); background: var(--card); }
+.phone-tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--soft); }
+.phone-tabs .on { color: var(--clay); }
 
 /* Home: sections */
 .section { padding-top: 72px; padding-bottom: 24px; }
@@ -403,3 +428,4 @@ h1, h2, h3 { text-wrap: balance; }
 .menu-open, .menu-open body { overflow: hidden; }
 /* Keeps the page from shifting sideways on a computer when the open menu hides the scroll bar. */
 html { scrollbar-gutter: stable; }
+.plan-gap-icon, .plan-sun, .plan-north { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
