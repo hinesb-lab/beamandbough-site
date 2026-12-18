@@ -429,3 +429,48 @@ h1, h2, h3 { text-wrap: balance; }
 /* Keeps the page from shifting sideways on a computer when the open menu hides the scroll bar. */
 html { scrollbar-gutter: stable; }
 .plan-gap-icon, .plan-sun, .plan-north { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Guides */
+.guide { padding-top: 48px; padding-bottom: 72px; }
+.guide .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--clay-dark); margin-bottom: 10px; }
+.guide article { max-width: 780px; }
+.guide h2 { font-size: 24px; line-height: 1.25; margin: 44px 0 10px; }
+.guide article > p + p { margin-top: 12px; }
+.guide article > ul { padding-left: 22px; }
+.guide article > ul li + li { margin-top: 8px; }
+.safety { margin-top: 16px; padding: 14px 18px; border-radius: 14px; border: 1.5px solid var(--amber); }
+.steps { list-style: none; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 12px 0 12px 48px; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--clay-fill); color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.steps b, .steps span { display: block; }
+.steps span { color: var(--soft); margin-top: 2px; }
+.sample-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
+.sample-pics figure, .packet-photos figure { margin: 0; }
+.sample-pics svg, .packet-photos svg { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sample-pics figcaption, .packet-photos figcaption { font-size: 14px; color: var(--soft); margin-top: 4px; }
+.packet { position: relative; overflow: hidden; margin-top: 22px; padding: 26px 28px; background: #ffffff; color: #2b2118; border-radius: 6px; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.16); font-size: 15px; line-height: 1.45; }
+.packet ul { padding-left: 18px; margin-top: 4px; }
+.packet p { margin-top: 10px; }
+.packet-sample { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; border: 1.5px dashed #5c4f42; color: #5c4f42; margin-bottom: 14px; }
+.packet-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #1f5d8c; }
+.packet-h1 { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.1; margin-top: 2px; }
+.packet-addr { font-weight: 700; margin-top: 6px; }
+.packet-meta, .packet-sub, .packet-muted { color: #5c4f42; font-size: 14px; }
+.packet-head { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: #eef4f9; font-weight: 700; }
+.packet-h2 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-top: 22px; padding-bottom: 4px; border-bottom: 2px solid #1f5d8c; }
+.packet-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.packet .packet-photos svg { background: #ffffff; border-color: #ddd3c2; stroke: #2b2118; }
+.packet .packet-photos figcaption { color: #5c4f42; font-size: 12px; }
+.packet-fine { margin-top: 20px; padding: 10px 12px; background: #f6f1e7; border-radius: 6px; font-size: 12.5px; color: #5c4f42; }
+@media (max-width: 520px) { .packet { padding: 18px 16px; } .packet-photos { grid-template-columns: 1fr 1fr; } }
+.get-app { margin-top: 48px; padding: 28px; border-radius: 18px; background: var(--cream); }
+.get-app h2 { margin: 0; }
+.get-app .actions { margin-top: 18px; }
+.get-app .note { margin-top: 14px; color: var(--soft); }
+.guide-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+.guide-links a { display: block; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.guide-links a:hover { border-color: var(--clay); }
+.guide-links b { display: block; color: var(--clay-dark); }
+.guide-links span { display: block; color: var(--soft); margin-top: 4px; font-size: 15px; }
+.packet-mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-28deg); font-family: var(--serif); font-size: clamp(64px, 14vw, 120px); font-weight: 700; letter-spacing: 0.08em; color: rgba(31, 93, 140, 0.13); pointer-events: none; white-space: nowrap; }
+.packet-under { margin-top: 10px; font-size: 15px; color: var(--soft); }
