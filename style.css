@@ -474,3 +474,13 @@ html { scrollbar-gutter: stable; }
 .guide-links span { display: block; color: var(--soft); margin-top: 4px; font-size: 15px; }
 .packet-mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-28deg); font-family: var(--serif); font-size: clamp(64px, 14vw, 120px); font-weight: 700; letter-spacing: 0.08em; color: rgba(31, 93, 140, 0.13); pointer-events: none; white-space: nowrap; }
 .packet-under { margin-top: 10px; font-size: 15px; color: var(--soft); }
+
+/* The comparison guide's table: scrolls sideways on a phone, the questions stay in view. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.compare-scroll { overflow-x: auto; margin: 1.2rem 0 0.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.compare { border-collapse: collapse; min-width: 720px; width: 100%; font-size: 0.92rem; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+.compare thead th { font-weight: 700; }
+.compare tbody th { font-weight: 600; position: sticky; left: 0; background: var(--card); min-width: 9.5rem; }
+.compare td:nth-child(2) { background: var(--clay-tint, transparent); }
