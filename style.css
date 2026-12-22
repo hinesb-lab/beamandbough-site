@@ -185,6 +185,11 @@ h1, h2, h3 { text-wrap: balance; }
 .phone { width: 320px; max-width: 100%; border-radius: 40px; background: var(--night); padding: 12px; box-shadow: 0 24px 48px var(--shadow); }
 /* On the narrowest screens the whole picture shrinks, so its words and house keep their places. */
 @media (max-width: 351px) { .phone { width: 320px; max-width: none; zoom: 0.85; } }
+/* Beside the words on a laptop, the whole phone fits in the window (the owner, Dec 22, 2026: "why is the phone so long"). */
+@media (min-width: 1000px) and (max-height: 850px) { .phone { zoom: 0.92; } }
+@media (min-width: 1000px) and (max-height: 775px) { .phone { zoom: 0.84; } }
+@media (min-width: 1000px) and (max-height: 720px) { .phone { zoom: 0.76; } }
+@media (min-width: 1000px) and (max-height: 665px) { .phone { zoom: 0.7; } }
 /* A real phone's shape (20 to 9): the card runs on under the tabs, as it does in the app until you scroll. */
 .phone-screen { display: flex; flex-direction: column; aspect-ratio: 9 / 20; border-radius: 30px; overflow: hidden; background: var(--bg); }
 .phone-sky { position: relative; flex: none; height: 366px; background: #314e8c; }
