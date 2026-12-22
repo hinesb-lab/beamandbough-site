@@ -182,9 +182,12 @@ h1, h2, h3 { text-wrap: balance; }
 .hero-phone { flex: 0 1 340px; min-width: 0; display: flex; justify-content: center; margin: 0 auto; }
 
 /* Home: the phone picture (a drawing of the Today screen) */
-.phone { width: 300px; max-width: 100%; border-radius: 40px; background: var(--night); padding: 12px; box-shadow: 0 24px 48px var(--shadow); }
-.phone-screen { border-radius: 30px; overflow: hidden; background: var(--bg); }
-.phone-sky { position: relative; height: 396px; background: #314e8c; }
+.phone { width: 320px; max-width: 100%; border-radius: 40px; background: var(--night); padding: 12px; box-shadow: 0 24px 48px var(--shadow); }
+/* On the narrowest screens the whole picture shrinks, so its words and house keep their places. */
+@media (max-width: 351px) { .phone { width: 320px; max-width: none; zoom: 0.85; } }
+/* A real phone's shape (20 to 9): the card runs on under the tabs, as it does in the app until you scroll. */
+.phone-screen { display: flex; flex-direction: column; aspect-ratio: 9 / 20; border-radius: 30px; overflow: hidden; background: var(--bg); }
+.phone-sky { position: relative; flex: none; height: 366px; background: #314e8c; }
 /* The floating top bar, like the app's Today: a white bar with ☰, the home's pill and Mail. */
 .phone-bar { position: absolute; left: 12px; right: 12px; top: 12px; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 8px; border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16); }
 .phone-bar-icon { display: flex; width: 28px; justify-content: center; }
@@ -194,7 +197,7 @@ h1, h2, h3 { text-wrap: balance; }
 .phone-status { position: absolute; left: 14px; top: 58px; right: 14px; color: #ffffff; }
 .phone-date { font-size: 11.5px; font-weight: 600; }
 .phone-bigrow { display: flex; align-items: flex-end; gap: 6px; margin-top: 4px; }
-.phone-big { flex: 1; font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.1; }
+.phone-big { flex: 1; font-family: var(--serif); font-weight: 600; font-size: 22.5px; line-height: 1.15; }
 .phone-why { display: flex; margin-bottom: 4px; }
 .phone-tiles { display: flex; gap: 6px; margin-top: 10px; }
 .phone-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 7px 8px 8px; border-radius: 12px; background: var(--chip, #283d6d); border: 0.5px solid rgba(255, 255, 255, 0.45); }
@@ -203,17 +206,17 @@ h1, h2, h3 { text-wrap: balance; }
 .phone-tile-when { font-size: 9px; line-height: 1.3; margin-top: 1px; opacity: 0.85; }
 .phone-sky > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 
-.phone-sheet { background: var(--bg); border-radius: 22px 22px 0 0; margin-top: -14px; position: relative; padding: 8px 10px 12px; }
-.phone-handle { width: 32px; height: 4px; border-radius: 2px; background: var(--track); margin: 0 auto 10px; }
+.phone-sheet { background: var(--bg); border-radius: 22px 22px 0 0; margin-top: -14px; position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; padding: 8px 10px 0; }
+.phone-handle { width: 32px; height: 4px; border-radius: 2px; background: var(--track); margin: 0 auto 7px; }
 .phone-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px; }
 .phone-head { display: flex; align-items: center; gap: 6px; }
 .phone-moon { display: flex; color: var(--soft); }
-.phone-kicker { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; color: var(--ink); }
+.phone-kicker { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; color: var(--ink); }
 .phone-time { white-space: nowrap; font-size: 10px; font-weight: 700; color: var(--clay-dark); background: var(--clay-tint); border-radius: 999px; padding: 2px 7px; }
 .phone-link { font-size: 11px; font-weight: 600; color: var(--clay); white-space: nowrap; }
 .phone-info { display: flex; color: var(--soft); }
-.phone-task { font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink); margin: 6px 0 6px; }
-.phone-plan { display: block; width: 100%; height: auto; margin-bottom: 2px; }
+.phone-task { font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink); margin: 4px 0 5px; }
+.phone-plan { display: block; width: 88%; height: auto; margin: 0 auto 2px; }
 .plan-bg { fill: var(--card2); }
 .plan-house { fill: var(--card); stroke: var(--soft); stroke-width: 1.5; }
 .plan-word { font: 600 13.5px var(--sans); fill: var(--ink); }
@@ -232,7 +235,7 @@ h1, h2, h3 { text-wrap: balance; }
 .phone-done { display: flex; align-items: center; justify-content: center; min-height: 36px; border-radius: 10px; background: var(--clay-fill); color: #ffffff; font-weight: 700; font-size: 13px; margin-top: 8px; }
 .phone-fc { display: flex; justify-content: center; gap: 12px; margin-top: 8px; font-size: 10.5px; font-weight: 500; color: var(--soft); }
 .phone-fc span { display: flex; align-items: center; gap: 3px; }
-.phone-tabs { display: flex; justify-content: space-around; padding: 6px 4px 8px; border-top: 1px solid var(--line); background: var(--card); }
+.phone-tabs { position: relative; flex: none; display: flex; justify-content: space-around; padding: 6px 4px 8px; border-top: 1px solid var(--line); background: var(--card); }
 .phone-tabs span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: var(--soft); }
 .phone-tabs .on { color: var(--clay); }
 
